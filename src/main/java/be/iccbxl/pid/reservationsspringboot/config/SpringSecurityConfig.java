@@ -21,10 +21,11 @@ public class SpringSecurityConfig {
                 .authorizeHttpRequests(auth -> { auth
                    .requestMatchers("/").permitAll()
                     .requestMatchers("/login", "/login**", "/css/**", "/js/**", 
-			 "/forgot-password", "/reset-password", "/reset-success",
-			 "/registration").permitAll()
+               "/forgot-password", "/reset-password", "/reset-success",
+               "/registration").permitAll()
                    .requestMatchers("/admin").hasRole("ADMIN")
                    .requestMatchers("/user").hasRole("MEMBER")
+                   .requestMatchers("/artist/create", "/artist/edit/**", "/artist/delete/**").hasRole("ADMIN")
                    .anyRequest().authenticated();
                 })
                 .formLogin((form) -> form
@@ -36,4 +37,3 @@ public class SpringSecurityConfig {
                 .build();
     }
 }
-
