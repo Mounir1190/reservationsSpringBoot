@@ -39,7 +39,7 @@ public class ProfileController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String login = auth.getName();
 
-        User user = userRepository.findByLogin(login).orElse(null);
+        User user = userRepository.findByLogin(login);
         if (user == null) {
             return "redirect:/";
         }
